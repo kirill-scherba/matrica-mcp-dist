@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-06T13:38:55Z",
+  "updated": "2026-12-06T22:10:17Z",
   "servers": [
     {
       "name": "ai-hub",
@@ -40,6 +40,44 @@
         }
       },
       "docs": "https://github.com/kirill-scherba/ai-hub#readme"
+    },
+    {
+      "name": "browser-mcp",
+      "title": {
+        "ru": "Браузер",
+        "en": "Browser"
+      },
+      "description": {
+        "ru": "Один Chromium и один вызов browser_exec: перейти, войти, нажать, заполнить, дождаться и прочитать. Сессия и вкладки живут между вызовами.",
+        "en": "One Chromium and one browser_exec call: navigate, log in, click, fill, wait and read. Session and tabs live between calls."
+      },
+      "category": "web",
+      "repository": "https://github.com/kirill-scherba/browser-mcp",
+      "core": false,
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": {
+          "transport": "stdio",
+          "command": [
+            "browser-mcp"
+          ],
+          "assets": {
+            "linux-amd64": {
+              "url": "https://github.com/kirill-scherba/browser-mcp/releases/download/v0.1.0/browser-mcp_0.1.0_linux-amd64.zip",
+              "sha256": "19e9cfd1d9bf6ec19600d4bf82ce3ec1ab65f3cd9097d7dde921cbcdbbed0ea9",
+              "size": 7383136,
+              "entry": "browser-mcp"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/kirill-scherba/browser-mcp/releases/download/v0.1.0/browser-mcp_0.1.0_windows-amd64.zip",
+              "sha256": "d2fe87927588e043eb8e7355386c2effb03e08774a5f55d7e32b3a744b3df31a",
+              "size": 7543570,
+              "entry": "browser-mcp.exe"
+            }
+          }
+        }
+      },
+      "docs": "https://github.com/kirill-scherba/browser-mcp#install-in-anytext"
     },
     {
       "name": "cloudflare-mcp",
