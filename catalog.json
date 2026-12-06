@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-06T22:10:35Z",
+  "updated": "2026-12-06T22:40:17Z",
   "servers": [
     {
       "name": "ai-hub",
@@ -54,24 +54,24 @@
       "category": "web",
       "repository": "https://github.com/kirill-scherba/browser-mcp",
       "core": false,
-      "latest": "0.1.0",
+      "latest": "0.1.1",
       "versions": {
-        "0.1.0": {
+        "0.1.1": {
           "transport": "stdio",
           "command": [
             "browser-mcp"
           ],
           "assets": {
             "linux-amd64": {
-              "url": "https://github.com/kirill-scherba/browser-mcp/releases/download/v0.1.0/browser-mcp_0.1.0_linux-amd64.zip",
-              "sha256": "19e9cfd1d9bf6ec19600d4bf82ce3ec1ab65f3cd9097d7dde921cbcdbbed0ea9",
-              "size": 7383136,
+              "url": "https://github.com/kirill-scherba/browser-mcp/releases/download/v0.1.1/browser-mcp_0.1.1_linux-amd64.zip",
+              "sha256": "a0a5ba72906d20ae6bc7fce87fedc2537049d8e02eb9b5964e9f82a4ee3b86f1",
+              "size": 7377536,
               "entry": "browser-mcp"
             },
             "windows-amd64": {
-              "url": "https://github.com/kirill-scherba/browser-mcp/releases/download/v0.1.0/browser-mcp_0.1.0_windows-amd64.zip",
-              "sha256": "d2fe87927588e043eb8e7355386c2effb03e08774a5f55d7e32b3a744b3df31a",
-              "size": 7543570,
+              "url": "https://github.com/kirill-scherba/browser-mcp/releases/download/v0.1.1/browser-mcp_0.1.1_windows-amd64.zip",
+              "sha256": "4a1fc9a7dfb6ba03f21633080887617ccef20dca96d2979a03252822a7188992",
+              "size": 7540588,
               "entry": "browser-mcp.exe"
             }
           }
