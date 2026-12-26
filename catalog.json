@@ -1,7 +1,93 @@
 {
   "schema": 1,
-  "updated": "2026-12-25T11:37:39Z",
+  "updated": "2026-12-26T11:03:48Z",
   "servers": [
+    {
+      "name": "ai-hub",
+      "title": {
+        "ru": "Генератор инструментов",
+        "en": "Tool generator"
+      },
+      "description": {
+        "ru": "Агент пишет MCP-инструменты на Perl, и они сразу доступны: реестр лежит в tools.json рядом с сервером. Полный локальный набор инструментов в комплекте, внешний хаб не нужен.",
+        "en": "The agent writes MCP tools in Perl and they are available at once: the registry lives in tools.json next to the server. A full local tool set ships with it, no external hub needed."
+      },
+      "category": "dev",
+      "repository": "https://github.com/kirill-scherba/ai-hub",
+      "core": false,
+      "latest": "1.0.5",
+      "versions": {
+        "1.0.5": {
+          "transport": "stdio",
+          "install": "script",
+          "command": [
+            "generative-mcp-hub.pl"
+          ],
+          "assets": {
+            "linux-amd64": {
+              "url": "https://github.com/kirill-scherba/ai-hub/releases/download/tools-v1.0.5/ai-hub_1.0.5.zip",
+              "sha256": "46350c654ab036a820c694b56f629033526b3960bad0498c6effd4b0ce264831",
+              "size": 17790,
+              "entry": "generative-mcp-hub.pl"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/kirill-scherba/ai-hub/releases/download/tools-v1.0.5/ai-hub_1.0.5.zip",
+              "sha256": "46350c654ab036a820c694b56f629033526b3960bad0498c6effd4b0ce264831",
+              "size": 17790,
+              "entry": "generative-mcp-hub.pl"
+            }
+          }
+        }
+      },
+      "docs": "https://github.com/kirill-scherba/ai-hub#readme"
+    },
+    {
+      "name": "cloudflare-mcp",
+      "title": {
+        "ru": "Cloudflare",
+        "en": "Cloudflare"
+      },
+      "description": {
+        "ru": "DNS-записи и зоны Cloudflare.",
+        "en": "Cloudflare DNS records and zones."
+      },
+      "category": "infra",
+      "repository": "https://github.com/kirill-scherba/ai-hub",
+      "core": false,
+      "latest": "1.0.5",
+      "versions": {
+        "1.0.5": {
+          "transport": "stdio",
+          "install": "script",
+          "command": [
+            "cloudflare-mcp.pl"
+          ],
+          "settings": [
+            {
+              "key": "CLOUDFLARE_API_TOKEN",
+              "label": "API-токен",
+              "hint": "Cloudflare → My Profile → API Tokens",
+              "secret": true
+            }
+          ],
+          "assets": {
+            "linux-amd64": {
+              "url": "https://github.com/kirill-scherba/ai-hub/releases/download/tools-v1.0.5/cloudflare_1.0.5.zip",
+              "sha256": "99a59c21ee6d942377579bfee3b021dfd39a045cb663e08759d4fd1073fdf717",
+              "size": 2700,
+              "entry": "cloudflare-mcp.pl"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/kirill-scherba/ai-hub/releases/download/tools-v1.0.5/cloudflare_1.0.5.zip",
+              "sha256": "99a59c21ee6d942377579bfee3b021dfd39a045cb663e08759d4fd1073fdf717",
+              "size": 2700,
+              "entry": "cloudflare-mcp.pl"
+            }
+          }
+        }
+      },
+      "docs": "https://github.com/kirill-scherba/ai-hub#readme"
+    },
     {
       "name": "cooksy",
       "title": {
@@ -64,6 +150,58 @@
       "docs": "https://github.com/kirill-scherba/db-tool-mcp#readme"
     },
     {
+      "name": "discord-mcp",
+      "title": {
+        "ru": "Discord",
+        "en": "Discord"
+      },
+      "description": {
+        "ru": "Отправка сообщений и embed'ов, чтение каналов, вебхук. На Linux — с голосовым ботом, на Windows — только текст.",
+        "en": "Send messages and embeds, read channels, webhook info. Voice bot on Linux; text tools on Windows."
+      },
+      "category": "messaging",
+      "repository": "https://github.com/kirill-scherba/discord-mcp",
+      "core": false,
+      "latest": "1.5.3",
+      "versions": {
+        "1.5.3": {
+          "transport": "stdio",
+          "command": [
+            "discord-mcp"
+          ],
+          "settings": [
+            {
+              "key": "DISCORD_WEBHOOK_URL",
+              "label": "вебхук канала",
+              "hint": "Discord → Канал → Интеграции → Вебхуки",
+              "secret": true
+            },
+            {
+              "key": "DISCORD_BOT_TOKEN",
+              "label": "токен бота (для чтения каналов)",
+              "hint": "Discord Developer Portal → Bot",
+              "secret": true
+            }
+          ],
+          "assets": {
+            "linux-amd64": {
+              "url": "https://github.com/kirill-scherba/discord-mcp/releases/download/v1.5.3/discord-mcp_1.5.3_linux-amd64.zip",
+              "sha256": "476ff54daf6ebfa459b4f8932873e0743d92957e527972a3c0f32ba57d29269f",
+              "size": 10174706,
+              "entry": "discord-mcp"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/kirill-scherba/discord-mcp/releases/download/v1.5.3/discord-mcp_1.5.3_windows-amd64.zip",
+              "sha256": "956629fb43065e865b46b1d6ab4f1db8eb436ca43a8825ed48a3417078b553d3",
+              "size": 3335526,
+              "entry": "discord-mcp.exe"
+            }
+          }
+        }
+      },
+      "docs": "https://github.com/kirill-scherba/discord-mcp#readme"
+    },
+    {
       "name": "github-mcp",
       "title": {
         "ru": "GitHub",
@@ -109,6 +247,59 @@
         }
       },
       "docs": "https://github.com/kirill-scherba/github-mcp#install-in-anytext"
+    },
+    {
+      "name": "gitlab-mcp",
+      "title": {
+        "ru": "GitLab",
+        "en": "GitLab"
+      },
+      "description": {
+        "ru": "Работа с GitLab: проекты, задачи, merge request'ы, пайплайны. Внутри — Perl.",
+        "en": "GitLab work: projects, issues, merge requests, pipelines. Perl inside."
+      },
+      "category": "dev",
+      "repository": "https://github.com/kirill-scherba/gitlab-mcp",
+      "core": false,
+      "latest": "1.2.2",
+      "versions": {
+        "1.2.2": {
+          "transport": "stdio",
+          "command": [
+            "gitlab-mcp"
+          ],
+          "settings": [
+            {
+              "key": "GITLAB_HOST",
+              "label": "адрес инстанса по умолчанию",
+              "hint": "https://gitlab.com или свой",
+              "required": true
+            },
+            {
+              "key": "GITLAB_TOKEN",
+              "label": "personal access token, scope api",
+              "hint": "GitLab → User settings → Access tokens",
+              "required": true,
+              "secret": true
+            }
+          ],
+          "assets": {
+            "linux-amd64": {
+              "url": "https://github.com/kirill-scherba/gitlab-mcp/releases/download/v1.2.2/gitlab-mcp_1.2.2_linux-amd64.zip",
+              "sha256": "34e4fbb79e8339ad07c2baaa1329e0da49688cfb5ff2c0ec8332b048adc161b9",
+              "size": 16089248,
+              "entry": "gitlab-mcp"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/kirill-scherba/gitlab-mcp/releases/download/v1.2.2/gitlab-mcp_1.2.2_windows-amd64.zip",
+              "sha256": "6a0b6c64a5f81fc8e47f260e100c9166ba9be4082c1f9681c2d15576f3ca1e4a",
+              "size": 16157615,
+              "entry": "gitlab-mcp.exe"
+            }
+          }
+        }
+      },
+      "docs": "https://github.com/kirill-scherba/gitlab-mcp#install-in-anytext"
     },
     {
       "name": "go-prolog-mcp",
@@ -187,6 +378,45 @@
       "docs": "https://github.com/kirill-scherba/go-test-oracle#install-in-anytext"
     },
     {
+      "name": "image-compress",
+      "title": {
+        "ru": "Сжатие картинок",
+        "en": "Image compression"
+      },
+      "description": {
+        "ru": "Сжать картинку до заданного размера (по умолчанию 1 МБ): файл или ссылка. Нужен ImageMagick.",
+        "en": "Compress an image to a target size (default 1 MB): a file or a link. Needs ImageMagick."
+      },
+      "category": "media",
+      "repository": "https://github.com/kirill-scherba/ai-hub",
+      "core": false,
+      "latest": "1.0.5",
+      "versions": {
+        "1.0.5": {
+          "transport": "stdio",
+          "install": "script",
+          "command": [
+            "image-compress-mcp.pl"
+          ],
+          "assets": {
+            "linux-amd64": {
+              "url": "https://github.com/kirill-scherba/ai-hub/releases/download/tools-v1.0.5/image-compress_1.0.5.zip",
+              "sha256": "6f29e289347ecc3506a081f6c973de36c5500ba22f80ca606f1f80a8eb8d4d81",
+              "size": 2417,
+              "entry": "image-compress-mcp.pl"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/kirill-scherba/ai-hub/releases/download/tools-v1.0.5/image-compress_1.0.5.zip",
+              "sha256": "6f29e289347ecc3506a081f6c973de36c5500ba22f80ca606f1f80a8eb8d4d81",
+              "size": 2417,
+              "entry": "image-compress-mcp.pl"
+            }
+          }
+        }
+      },
+      "docs": "https://github.com/kirill-scherba/ai-hub#readme"
+    },
+    {
       "name": "mail-mcp",
       "title": {
         "ru": "Почта",
@@ -263,6 +493,94 @@
         }
       },
       "docs": "https://github.com/kirill-scherba/mail-mcp#readme"
+    },
+    {
+      "name": "vision-mcp",
+      "title": {
+        "ru": "Зрение и картинки",
+        "en": "Vision and images"
+      },
+      "description": {
+        "ru": "Разбор изображения (OpenAI или локальная Ollama) и генерация картинки по описанию. Один сервер на всё, чему нужен ключ модели.",
+        "en": "Image analysis (OpenAI or a local Ollama) and image generation from a prompt. One server for everything that needs a model key."
+      },
+      "category": "media",
+      "repository": "https://github.com/kirill-scherba/ai-hub",
+      "core": false,
+      "latest": "1.0.5",
+      "versions": {
+        "1.0.5": {
+          "transport": "stdio",
+          "install": "script",
+          "command": [
+            "vision-mcp.pl"
+          ],
+          "settings": [
+            {
+              "key": "OPENAI_API_KEY",
+              "label": "ключ OpenAI (или OLLAMA_URL)",
+              "hint": "platform.openai.com → API keys",
+              "secret": true
+            }
+          ],
+          "env": {
+            "IMAGE_DIR": "${config}/images"
+          },
+          "assets": {
+            "linux-amd64": {
+              "url": "https://github.com/kirill-scherba/ai-hub/releases/download/tools-v1.0.5/vision_1.0.5.zip",
+              "sha256": "fc846f0990ec0071addd4f9975c270d403537ba1a416766618ac55f637d5c940",
+              "size": 4889,
+              "entry": "vision-mcp.pl"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/kirill-scherba/ai-hub/releases/download/tools-v1.0.5/vision_1.0.5.zip",
+              "sha256": "fc846f0990ec0071addd4f9975c270d403537ba1a416766618ac55f637d5c940",
+              "size": 4889,
+              "entry": "vision-mcp.pl"
+            }
+          }
+        }
+      },
+      "docs": "https://github.com/kirill-scherba/ai-hub#readme"
+    },
+    {
+      "name": "web-search-mcp",
+      "title": {
+        "ru": "Веб-поиск",
+        "en": "Web search"
+      },
+      "description": {
+        "ru": "Поиск в DuckDuckGo, чтение страниц, семантический отбор по вопросу и поиск по ранее прочитанному.",
+        "en": "DuckDuckGo search, page reading, semantic ranking against a question, and search over what was already read."
+      },
+      "category": "web",
+      "repository": "https://github.com/kirill-scherba/web-search-mcp",
+      "core": false,
+      "latest": "0.2.2",
+      "versions": {
+        "0.2.2": {
+          "transport": "stdio",
+          "command": [
+            "web-search-mcp"
+          ],
+          "assets": {
+            "linux-amd64": {
+              "url": "https://github.com/kirill-scherba/web-search-mcp/releases/download/v0.2.2/web-search-mcp_0.2.2_linux-amd64.zip",
+              "sha256": "f98ff24679154fa315b1c88c948396b9692792f8d827c63792b40808cb2861d4",
+              "size": 6373781,
+              "entry": "web-search-mcp"
+            },
+            "windows-amd64": {
+              "url": "https://github.com/kirill-scherba/web-search-mcp/releases/download/v0.2.2/web-search-mcp_0.2.2_windows-amd64.zip",
+              "sha256": "35dbd1b0cc7152adf714c9927d224bd7b26c140b1c361a6e7314da7429e3f5db",
+              "size": 6378948,
+              "entry": "web-search-mcp.exe"
+            }
+          }
+        }
+      },
+      "docs": "https://github.com/kirill-scherba/web-search-mcp#install-in-anytext"
     }
   ]
 }
